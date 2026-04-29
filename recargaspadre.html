@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recargar Hijo - CBTIS PAY</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        .monto-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .monto-btn {
+            padding: 15px;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .monto-btn:active, .monto-btn.selected {
+            border-color: var(--guinda);
+            color: var(--guinda);
+            background: #fffafa;
+        }
+        .input-custom {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo" style="cursor: pointer;" onclick="location.href='dashboard_padre.html'">⬅️ Volver</div>
+        <div>Enviar Saldo</div>
+    </header>
+
+    <main class="container">
+        <div class="card text-center">
+            <p style="color: #666; margin-bottom: 10px;">¿Cuánto deseas recargar a tu hijo?</p>
+            
+            <input type="number" id="monto-final" class="input-custom" placeholder="$0.00">
+
+            <div class="monto-selector">
+                <button class="monto-btn" onclick="seleccionar(20)">$20</button>
+                <button class="monto-btn" onclick="seleccionar(50)">$50</button>
+                <button class="monto-btn" onclick="seleccionar(100)">$100</button>
+            </div>
+
+            <button class="btn btn-primary" style="width: 100%;" onclick="procesarRecarga()">
+                CONFIRMAR Y PAGAR
+            </button>
+        </div>
+
+        <div style="margin-top: 20px; padding: 15px; background: #eef2f7; border-radius: 12px; font-size: 0.85rem; color: #555;">
+            ℹ️ La recarga se aplicará de forma inmediata al monedero digital del alumno vinculado.
+        </div>
+    </main>
+
+    <script>
+        function seleccionar(valor) {
+            document.getElementById('monto-final').value = valor;
+        }
+
+        function procesarRecarga() {
+            const monto = parseFloat(document.getElementById('monto-final').value);
+            if(!monto || monto <= 0) {
+                alert("Ingresa un monto válido");
+                return;
+            }
+
+            // Lógica de conexión sin BD (LocalStorage)
+            let saldoActual = parseFloat(localStorage.getItem('saldoAlumno')) || 0;
+            localStorage.setItem('saldoAlumno', saldoActual + monto);
+
+            alert("¡Recarga exitosa! Se han enviado $" + monto + " a la cuenta.");
+            location.href = 'dashboard_padre.html';
+        }
+    </script>
+</body>
+</html>

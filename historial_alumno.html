@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Historial - CBTIS PAY</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        .filtro-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: #eee;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: #666;
+            transition: 0.3s;
+        }
+        .tab-btn.active {
+            background: var(--guinda);
+            color: white;
+        }
+        .vacio-msg {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo" style="cursor: pointer;" onclick="location.href='dashboard_alumno.html'">⬅️ Volver</div>
+        <div>Mis Movimientos</div>
+    </header>
+
+    <main class="container">
+        <div class="welcome" style="margin-bottom: 20px;">
+            <p style="font-size: 0.8rem; color: #666; margin-bottom: 5px;">HISTORIAL DE LA CUENTA:</p>
+            <h2 id="display-id-historial" style="color: var(--guinda);">---</h2>
+        </div>
+
+        <div class="card">
+            <div class="filtro-container">
+                <button class="tab-btn active" onclick="filtrar('todos', this)">Todos</button>
+                <button class="tab-btn" onclick="filtrar('gasto', this)">Gastos</button>
+                <button class="tab-btn" onclick="filtrar('ingreso', this)">Abonos</button>
+            </div>
+
+            <div id="lista-historial">
+                <div class="vacio-msg">
+                    <p style="font-size: 3.5rem;">💸</p>
+                    <p style="font-weight: 600;">Sin movimientos aún</p>
+                    <p style="font-size: 0.85rem;">Aquí verás en qué has gastado tu saldo.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <nav class="nav-bar">
+        <a href="dashboard_alumno.html">🏠 Inicio</a>
+        <a href="historial_alumno.html" class="active">📊 Historial</a>
+        <a href="perfil_alumno.html">👤 Perfil</a>
+    </nav>
+
+    <script src="script.js"></script>
+
+    <script>
+        // Función de filtrado (lista para cuando conectes la BD)
+        function filtrar(tipo, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            // Por ahora solo mantenemos el mensaje de vacío
+            console.log("Filtrando por: " + tipo);
+        }
+    </script>
+
+</body>
+</html>

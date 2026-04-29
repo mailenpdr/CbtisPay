@@ -1,0 +1,199 @@
+/* CBTIS PAY - Premium UI Framework 
+   Estilo: Modern Banking / High-End Design
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+:root {
+    --guinda: #800000;
+    --guinda-light: #a31a1a;
+    --guinda-gradient: linear-gradient(135deg, #800000 0%, #b30000 100%);
+    --fondo: #f8f9fc;
+    --blanco: #ffffff;
+    --texto: #2d3436;
+    --texto-suave: #636e72;
+    --exito: #00b894;
+    --alerta: #fdcb6e;
+    --sombra-soft: 0 10px 30px rgba(0, 0, 0, 0.05);
+    --sombra-strong: 0 15px 35px rgba(128, 0, 0, 0.2);
+    --borde-radio: 24px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--fondo);
+    color: var(--texto);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* --- Animaciones --- */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(128, 0, 0, 0.4); }
+    70% { transform: scale(1.02); box-shadow: 0 0 0 15px rgba(128, 0, 0, 0); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(128, 0, 0, 0); }
+}
+
+main {
+    animation: slideUp 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* --- Header Estilo Floating --- */
+header {
+    background: var(--guinda-gradient);
+    color: white;
+    padding: 25px 20px;
+    border-radius: 0 0 30px 30px;
+    box-shadow: var(--sombra-strong);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: -0.5px;
+}
+
+/* --- Contenedores --- */
+.container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 30px 20px 120px;
+}
+
+/* --- Tarjetas Estilo Glassmorphism --- */
+.card {
+    background: var(--blanco);
+    border-radius: var(--borde-radio);
+    padding: 25px;
+    box-shadow: var(--sombra-soft);
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+/* --- Botones --- */
+.btn {
+    width: 100%;
+    padding: 18px;
+    border-radius: 18px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.btn-primary {
+    background: var(--guinda-gradient);
+    color: white;
+    box-shadow: var(--sombra-strong);
+}
+
+.btn-primary:hover {
+    filter: brightness(1.2);
+    transform: scale(1.02);
+}
+
+.btn-scan {
+    background: var(--guinda-gradient);
+    color: white;
+    padding: 40px 20px;
+    border-radius: 30px;
+    text-align: center;
+    margin: 20px 0;
+    animation: pulse 2s infinite;
+    cursor: pointer;
+}
+
+/* --- Pedido Card Específico --- */
+.pedido-card {
+    background: white;
+    padding: 20px;
+    border-radius: 22px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    border-left: 8px solid var(--alerta);
+    box-shadow: var(--sombra-soft);
+    position: relative;
+    overflow: hidden;
+}
+
+.pedido-card::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 100px; height: 100px;
+    background: rgba(253, 203, 110, 0.1);
+    border-radius: 0 0 0 100%;
+}
+
+.status-badge {
+    background: #fff9e6;
+    color: #d39e00;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    width: fit-content;
+    margin-bottom: 10px;
+}
+
+/* --- Nav Bar --- */
+.nav-bar {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    height: 70px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(15px);
+    border-radius: 25px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.nav-bar a {
+    text-decoration: none;
+    color: var(--texto-suave);
+    font-weight: 600;
+    font-size: 0.8rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.nav-bar a.active { color: var(--guinda); }

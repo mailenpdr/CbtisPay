@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro Tienda - CBTIS PAY</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="loader">
+        <div class="tuerca">⚙️</div>
+    </div>
+
+    <header>
+        <div class="logo" onclick="location.href='index.html'" style="cursor:pointer">
+            ⚙️$ CBTIS PAY
+        </div>
+        <div style="font-size: 0.8rem;">REGISTRO DE ESTABLECIMIENTO</div>
+    </header>
+
+    <div class="container" style="max-width: 500px;">
+        <div class="card">
+            <h2 style="color: var(--guinda); text-align: center; margin-bottom: 20px;">Datos del Comercio</h2>
+            
+            <label>Nombre del Establecimiento</label>
+            <input type="text" placeholder="Ej. Cafetería Central Bloque A">
+
+            <label>Nombre del Responsable</label>
+            <input type="text" placeholder="Nombre completo">
+
+            <label>RFC (Para facturación de comisiones)</label>
+            <input type="text" placeholder="RFC de la empresa o persona física">
+
+            <label>Ubicación dentro del Plantel</label>
+            <select>
+                <option>Cafeteria talleres</option>
+                <option>Cafeteria canchas</option>
+                <option>Tienda contenedor</option>
+                <option>Papelería Institucional</option>
+                <option>Kiosco central</option>
+                <option>Kiosco N</option>
+            </select>
+
+            <label>Correo Electrónico de Negocio</label>
+            <input type="email" placeholder="tienda@ejemplo.com">
+
+            <label>Contraseña de Punto de Venta</label>
+            <input type="password" placeholder="••••••••">
+
+            <button class="btn btn-primary" onclick="location.href='dashboard_tienda.html'">
+                ACTIVAR PUNTO DE VENTA
+            </button>
+            
+            <button class="btn btn-outline" onclick="location.href='pre_registro.html'" style="margin-top: 10px;">
+                VOLVER
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

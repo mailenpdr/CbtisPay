@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial del Alumno - CBTIS PAY</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header>
+        <div class="logo" style="cursor: pointer;" onclick="location.href='dashboard_padre.html'">⬅️ Volver</div>
+        <div style="font-size: 0.8rem;">CONTROL DE TUTOR</div>
+    </header>
+
+    <main class="container">
+        <div class="welcome" style="margin-bottom: 20px;">
+            <h1 style="font-size: 1.5rem;">Movimientos del Alumno</h1>
+            <p style="font-size: 0.9rem; color: #666;">Monitoreo de gastos y recargas realizadas.</p>
+        </div>
+
+        <div class="card" style="display: flex; justify-content: space-around; padding: 15px; margin-bottom: 20px; background: #fff4f4;">
+            <div style="text-align: center;">
+                <small style="display: block; color: #666;">Gastado hoy</small>
+                <strong style="color: var(--guinda);">$0.00</strong>
+            </div>
+            <div style="border-left: 1px solid #ddd;"></div>
+            <div style="text-align: center;">
+                <small style="display: block; color: #666;">Última recarga</small>
+                <strong style="color: #2ecc71;">$0.00</strong>
+            </div>
+        </div>
+
+        <div id="lista-historial">
+            <div style="text-align: center; padding: 50px 20px; color: #999;">
+                <p style="font-size: 3rem; margin-bottom: 10px;">📊</p>
+                <p>No hay transacciones recientes de su hijo.</p>
+            </div>
+        </div>
+    </main>
+
+    <nav class="nav-bar">
+        <a href="dashboard_padre.html">🏠 Inicio</a>
+        <a href="historial_padre.html" class="active">📊 Historial</a>
+        <a href="perfil_padre.html">👤 Mi Perfil</a>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>

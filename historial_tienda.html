@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial de Ventas - CBTIS PAY</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        .resumen-ventas {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .card-mini {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .vacio-msg {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo" style="cursor: pointer;" onclick="location.href='dashboard_tienda.html'">⬅️ Volver</div>
+        <div>Corte de Caja</div>
+    </header>
+
+    <main class="container">
+        <div class="welcome" style="margin-bottom: 20px;">
+            <h1 style="font-size: 1.5rem;">Reporte de Ventas</h1>
+            <p style="font-size: 0.9rem; color: #666;">ID de Comercio: <span id="display-id-tienda">---</span></p>
+        </div>
+
+        <div class="resumen-ventas">
+            <div class="card-mini" style="border-bottom: 4px solid #2ecc71;">
+                <small style="color: #666;">Total Hoy</small>
+                <h2 style="color: #2ecc71; margin: 5px 0;">$0.00</h2>
+            </div>
+            <div class="card-mini" style="border-bottom: 4px solid var(--guinda);">
+                <small style="color: #666;">Ventas</small>
+                <h2 style="color: var(--guinda); margin: 5px 0;">0</h2>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 style="margin-bottom: 15px; font-size: 1rem;">Últimas transacciones</h3>
+            <div id="lista-ventas">
+                <div class="vacio-msg">
+                    <p style="font-size: 3.5rem;">🏪</p>
+                    <p style="font-weight: 600;">No hay ventas registradas</p>
+                    <p style="font-size: 0.85rem;">Las ventas del día aparecerán aquí.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <nav class="nav-bar">
+        <a href="dashboard_tienda.html">🏠 Inicio</a>
+        <a href="historial_tienda.html" class="active">📊 Ventas</a>
+        <a href="perfil_tienda.html">👤 Perfil</a>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recargar - CBTIS PAY</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        .deposit-card {
+            background: white;
+            border-radius: 30px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--sombra-soft);
+            border: 1px solid rgba(0,0,0,0.05);
+            margin-top: 20px;
+            animation: slideUp 0.6s ease;
+        }
+
+        .qr-box {
+            background: #f8f9fc;
+            padding: 20px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 20px 0;
+            border: 2px solid var(--fondo);
+        }
+
+        .id-badge {
+            background: var(--guinda-gradient);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-family: monospace;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+        }
+
+        .method-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 20px;
+            margin-bottom: 15px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .method-item:hover {
+            background: white;
+            transform: translateX(5px);
+            box-shadow: var(--sombra-soft);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo" style="cursor: pointer;" onclick="location.href='dashboard_alumno.html'">⬅️</div>
+        <div style="font-weight: 600;">Recargar Saldo</div>
+        <div style="width: 24px;"></div> </header>
+
+    <main class="container">
+        <div class="welcome">
+            <h1 style="color: var(--guinda);">Métodos de Pago</h1>
+            <p>El saldo se refleja de manera inmediata.</p>
+        </div>
+
+        <div class="method-item" onclick="alert('Esta opción notificará a tu tutor vinculado.')">
+            <div style="font-size: 1.8rem;">📱</div>
+            <div>
+                <strong style="display: block;">Solicitar a mi Tutor</strong>
+                <small style="color: var(--texto-suave);">Envía una notificación a tu padre/madre.</small>
+            </div>
+        </div>
+
+        <div class="method-item" style="border: 2px solid var(--guinda); background: #fff;">
+            <div style="font-size: 1.8rem;">🏦</div>
+            <div>
+                <strong style="display: block; color: var(--guinda);">Punto de Recarga Físico</strong>
+                <small style="color: var(--texto-suave);">Control Escolar o Cafetería.</small>
+            </div>
+        </div>
+
+        <div class="deposit-card">
+            <h3 style="margin-bottom: 10px;">Tu Código de Depósito</h3>
+            <p style="font-size: 0.8rem; color: var(--texto-suave);">Muestra este código al encargado de Control Escolar para abonar en efectivo.</p>
+            
+            <div class="qr-box">
+                <img id="qr-deposito" src="" alt="QR de Depósito" style="width: 180px; height: 180px;">
+            </div>
+
+            <div style="margin-bottom: 10px;">
+                <span style="font-size: 0.7rem; color: var(--texto-suave); display: block; margin-bottom: 5px;">ID DE ALUMNO</span>
+                <span class="id-badge" id="id-alumno-display">---</span>
+            </div>
+
+            <div style="background: #fff9e6; padding: 10px; border-radius: 15px; font-size: 0.75rem; color: #856404; margin-top: 15px;">
+                ⚠️ Verifica que el encargado confirme tu nombre antes de pagar.
+            </div>
+        </div>
+    </main>
+
+    <nav class="nav-bar">
+        <a href="dashboard_alumno.html"><span>🏠</span>Inicio</a>
+        <a href="recargas.html" class="active"><span>💳</span>Cargar</a>
+        <a href="historial_alumno.html"><span>🕒</span>Historial</a>
+        <a href="perfil_alumno.html"><span>👤</span>Perfil</a>
+    </nav>
+
+    <script>
+        window.onload = () => {
+            // Obtenemos el usuario activo (Número de Control) guardado en el login
+            const numControl = localStorage.getItem('usuarioActivo') || "00000000";
+            document.getElementById('id-alumno-display').innerText = numControl;
+
+            // Generamos el QR de depósito
+            // El formato es: DEPOSITO|NUM_CONTROL
+            const qrImg = document.getElementById('qr-deposito');
+            const dataQR = `DEPOSITO|${numControl}`;
+            qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(dataQR)}`;
+        };
+    </script>
+</body>
+</html>

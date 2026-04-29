@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CBTIS PAY - Login Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --guinda: #800000;
+            --guinda-bright: #b30000;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* Fondo animado de gradiente */
+            background: linear-gradient(-45deg, #800000, #4a0000, #2d3436, #000000);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            overflow: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Contenedor principal con efecto Glass */
+        .glass-container {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            color: white;
+            animation: floatIn 1s ease-out;
+        }
+
+        @keyframes floatIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .logo-box {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 { font-weight: 800; font-size: 2rem; letter-spacing: -1px; margin-bottom: 5px; }
+        p { font-size: 0.9rem; opacity: 0.7; margin-bottom: 30px; }
+
+        .input-group { position: relative; margin-bottom: 20px; text-align: left; }
+        
+        .input-group label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-left: 10px;
+            opacity: 0.8;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+            margin-top: 5px;
+        }
+
+        input::placeholder { color: rgba(255, 255, 255, 0.4); }
+
+        input:focus, select:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: white;
+            box-shadow: 0 0 15px rgba(255,255,255,0.1);
+        }
+
+        option { background: #2d3436; color: white; }
+
+        .btn-login {
+            width: 100%;
+            padding: 18px;
+            margin-top: 10px;
+            background: white;
+            color: var(--guinda);
+            border: none;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .btn-login:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            background: #f0f0f0;
+        }
+
+        .footer-text { margin-top: 25px; font-size: 0.85rem; }
+        .footer-text a { color: white; font-weight: 700; text-decoration: none; border-bottom: 1px solid white; }
+
+    </style>
+</head>
+<body>
+
+    <div class="glass-container">
+        <div class="logo-box">⚙️</div>
+        <h1>CBTIS PAY</h1>
+        <p>Tu monedero digital inteligente</p>
+
+        <form id="loginForm">
+            <div class="input-group">
+                <label>Número de Control</label>
+                <input type="text" id="usuario" placeholder="Ej. 21322051180000" required>
+            </div>
+
+            <div class="input-group">
+                <label>Contraseña</label>
+                <input type="password" id="pass" placeholder="••••••••" required>
+            </div>
+
+            <div class="input-group">
+                <label>Acceder como</label>
+                <select id="rol" required>
+                    <option value="" disabled selected>Selecciona tu rol</option>
+                    <option value="alumno">Estudiante</option>
+                    <option value="padre">Padre / Tutor</option>
+                    <option value="tienda">Vendedor (Tienda)</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn-login">ACCEDER AHORA</button>
+        </form>
+
+        <div class="footer-text">
+            ¿No tienes cuenta? <a href="pre_registro.html">Crea una aquí</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const rol = document.getElementById('rol').value;
+            
+            // Simulación de carga antes de entrar
+            const btn = document.querySelector('.btn-login');
+            btn.innerText = "CARGANDO...";
+            btn.style.opacity = "0.7";
+
+            setTimeout(() => {
+                if(rol === 'alumno') window.location.href = 'dashboard_alumno.html';
+                else if(rol === 'padre') window.location.href = 'dashboard_padre.html';
+                else if(rol === 'tienda') window.location.href = 'dashboard_tienda.html';
+            }, 800);
+        });
+    </script>
+</body>
+</html>
